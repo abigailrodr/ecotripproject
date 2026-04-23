@@ -1,0 +1,253 @@
+/* ===== Navbar ===== */
+.navbar-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: hsl(var(--background) / 0.8);
+}
+
+/* ===== Hero Overlay ===== */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(46, 92, 85, 0.85) 0%,
+    rgba(46, 92, 85, 0.6) 50%,
+    rgba(217, 124, 86, 0.4) 100%
+  );
+}
+
+/* ===== Feature Grid (12-col asymmetric) ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+.feature-grid > *:nth-child(1) { grid-column: span 7; }
+.feature-grid > *:nth-child(2) { grid-column: span 5; }
+.feature-grid > *:nth-child(3) { grid-column: span 4; }
+.feature-grid > *:nth-child(4) { grid-column: span 8; }
+
+@media (max-width: 768px) {
+  .feature-grid > * { grid-column: span 12 !important; }
+}
+
+/* ===== Dashboard Grid ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+.stat-card-large { grid-column: span 3; }
+
+@media (max-width: 1024px) {
+  .stat-card-large { grid-column: span 6; }
+}
+@media (max-width: 640px) {
+  .stat-card-large { grid-column: span 12; }
+}
+
+/* ===== Itinerary Timeline ===== */
+.itinerary-day {
+  position: relative;
+  padding-left: 2rem;
+}
+.itinerary-day::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 2.5rem;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    hsl(163 33% 27%),
+    hsl(163 33% 27% / 0.2)
+  );
+}
+.activity-card {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.activity-card::before {
+  content: '';
+  position: absolute;
+  left: -1.35rem;
+  top: 1.25rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(163 33% 27%);
+  box-shadow: 0 0 0 4px hsl(163 33% 27% / 0.2);
+}
+
+/* ===== Green Score Circle ===== */
+.green-score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(
+    hsl(163 33% 27%) calc(var(--score) * 3.6deg),
+    hsl(150 16% 82%) 0deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.green-score-inner {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: hsl(var(--card));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ===== Interest Tags ===== */
+.interest-tag {
+  @apply rounded-full border-2 border-border px-4 py-2 text-sm font-medium cursor-pointer
+         transition-all duration-200 flex items-center gap-2 select-none;
+}
+.interest-tag:hover {
+  @apply border-primary/50 bg-primary/5;
+}
+.interest-tag.selected {
+  @apply bg-primary text-primary-foreground border-primary;
+}
+
+/* ===== Step Wizard ===== */
+.step-indicator {
+  @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold
+         transition-all duration-300;
+}
+.step-indicator.active {
+  @apply bg-primary text-primary-foreground;
+  transform: scale(1.1);
+}
+.step-indicator.completed {
+  background: hsl(163 33% 27% / 0.2);
+  color: hsl(163 33% 27%);
+}
+.step-indicator.pending {
+  @apply bg-muted text-muted-foreground;
+}
+
+/* ===== Button Shine ===== */
+.btn-eco {
+  position: relative;
+  overflow: hidden;
+}
+.btn-eco::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+.btn-eco:hover::after {
+  left: 100%;
+}
+
+/* ===== Shadows ===== */
+.shadow-soft {
+  box-shadow: 0 4px 20px -4px rgba(46, 92, 85, 0.1),
+              0 2px 8px -2px rgba(46, 92, 85, 0.06);
+}
+.shadow-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+              0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px -8px rgba(46, 92, 85, 0.15);
+}
+
+/* ===== Animation ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ===== Glass ===== */
+.glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: hsl(var(--card) / 0.75);
+}
+
+/* ===== Eco Gradient ===== */
+.eco-gradient {
+  background: linear-gradient(135deg, hsl(163 33% 27%), hsl(163 33% 35%));
+}
+
+/* ===== Expense Category Badges ===== */
+.expense-transport { @apply bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-900; }
+.expense-accommodation { @apply bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-900; }
+.expense-food { @apply bg-orange-100 text-orange-700 border-orange-200 dark:bg-orange-950 dark:text-orange-300 dark:border-orange-900; }
+.expense-activities { @apply bg-green-100 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-300 dark:border-green-900; }
+.expense-shopping { @apply bg-pink-100 text-pink-700 border-pink-200 dark:bg-pink-950 dark:text-pink-300 dark:border-pink-900; }
+.expense-other { @apply bg-gray-100 text-gray-700 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700; }
+
+/* ===== Map Container ===== */
+.map-container {
+  height: 400px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 20px -4px rgba(46, 92, 85, 0.1);
+}
+.map-container .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(150 16% 82% / 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(163 33% 27% / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(163 33% 27% / 0.5);
+}
+
+/* ===== Third-party Overrides ===== */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.recharts-default-tooltip {
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid hsl(150 16% 82%) !important;
+}
+
+.rdp-root {
+  --rdp-accent-color: hsl(163 33% 27%);
+  --rdp-accent-background-color: hsl(163 33% 27% / 0.1);
+}
